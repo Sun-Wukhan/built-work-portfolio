@@ -262,6 +262,46 @@
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
   }
+
+  /* Hero 3D video effect: crossfading Ken Burns slides, blueprint grid, pointer tilt */
+  .hero{perspective:1200px}
+  .hero-stage{position:absolute;inset:-4%;transform-style:preserve-3d;will-change:transform}
+  .hero-slide{position:absolute;inset:0;opacity:0;animation:heroCycle 24s linear infinite}
+  .hero-slide img{width:100%;height:100%;object-fit:cover;animation:heroPan 24s ease-in-out infinite}
+  .hero-slide.s2{animation-delay:8s}
+  .hero-slide.s2 img{animation-delay:8s}
+  .hero-slide.s3{animation-delay:16s}
+  .hero-slide.s3 img{animation-delay:16s}
+  @keyframes heroCycle{
+    0%{opacity:0}
+    4%{opacity:1}
+    33%{opacity:1}
+    41%{opacity:0}
+    100%{opacity:0}
+  }
+  @keyframes heroPan{
+    0%{transform:scale(1.02) translate(0,0)}
+    50%{transform:scale(1.14) translate(-1.6%,1.2%)}
+    100%{transform:scale(1.02) translate(0,0)}
+  }
+  .hero-grid{position:absolute;inset:0;pointer-events:none;opacity:.16;
+    background-image:linear-gradient(rgba(255,255,255,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.35) 1px,transparent 1px);
+    background-size:56px 56px;animation:heroGrid 26s linear infinite}
+  @keyframes heroGrid{from{background-position:0 0,0 0}to{background-position:56px 112px,56px 112px}}
+  .hero-inner{transform-style:preserve-3d;will-change:transform}
+  .hero-card3d{position:absolute;right:4%;bottom:34px;width:230px;transform:rotateY(-14deg) rotateX(6deg);transform-style:preserve-3d;
+    border:1px solid rgba(255,255,255,.55);box-shadow:0 30px 60px rgba(0,0,0,.45);background:#101820;z-index:3}
+  .hero-card3d img{width:100%;height:150px;object-fit:cover}
+  .hero-card3d figcaption{margin:0;padding:8px 10px;font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:#dfe7ee}
+  .hero-badge3d{position:absolute;right:4%;top:26px;z-index:3;transform:translateZ(60px);pointer-events:none;
+    font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:#fff;
+    border:1px solid rgba(255,255,255,.5);padding:6px 10px;background:rgba(13,20,32,.45)}
+  @media (max-width:1100px){ .hero-card3d{display:none} }
+  @media (max-width:700px){ .hero-badge3d{display:none} }
+  @media (prefers-reduced-motion: reduce){
+    .hero-slide,.hero-slide img,.hero-grid{animation:none}
+    .hero-slide.s1{opacity:1}
+  }
 </style>
 </head>
 <body>
@@ -282,9 +322,20 @@
 
 <main id="siteMain">
 <div class="site-view active" id="view-projects" data-view="projects">
-<header class="hero">
-  <img class="bg" src="assets/photo-01.jpg" alt="Modern custom home at dusk with warm light in the windows and landscaped front garden" />
+<header class="hero" id="hero3d">
+  <div class="hero-stage" id="heroStage" aria-hidden="true">
+    <div class="hero-slide s1"><img src="assets/photo-01.jpg" alt="" /></div>
+    <div class="hero-slide s2"><img src="assets/photo-07.jpg" alt="" /></div>
+    <div class="hero-slide s3"><img src="assets/photo-04.jpg" alt="" /></div>
+  </div>
+  <img class="bg" src="assets/photo-01.jpg" alt="Modern custom home at dusk with warm light in the windows and landscaped front garden" style="display:none" />
+  <div class="hero-grid" aria-hidden="true"></div>
   <div class="scrim"></div>
+  <span class="hero-badge3d" aria-hidden="true">Portfolio in motion &middot; move your cursor</span>
+  <figure class="hero-card3d" id="heroCard3d" aria-hidden="true">
+    <img src="assets/photo-05.jpg" alt="" />
+    <figcaption>Sample build &middot; stone front</figcaption>
+  </figure>
   <div class="wrap hero-inner">
     <span class="tag">Custom homes &middot; Renovations &middot; Outdoor builds &mdash; Ontario</span>
     <h1>Houses, renovations, and the <em>drawings</em> behind them.</h1>
@@ -951,6 +1002,41 @@ renderProjects();
 renderDesigns();
 renderPlans();
 showView(window.location.hash || "projects", false);
+
+/* Hero 3D tilt and parallax */
+(function(){
+  var hero = document.getElementById("hero3d");
+  if (!hero) return;
+  var stage = document.getElementById("heroStage");
+  var inner = hero.querySelector(".hero-inner");
+  var card = document.getElementById("heroCard3d");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) return;
+  var tx = 0, ty = 0, cx = 0, cy = 0, raf = null;
+  function loop(){
+    cx += (tx - cx) * 0.06;
+    cy += (ty - cy) * 0.06;
+    if (stage) stage.style.transform = "translate3d(" + (cx * -14) + "px," + (cy * -10) + "px,0) scale(1.03)";
+    if (inner) inner.style.transform = "rotateY(" + (cx * 3.2) + "deg) rotateX(" + (cy * -2.4) + "deg)";
+    if (card) card.style.transform = "rotateY(" + (-14 + cx * 10) + "deg) rotateX(" + (6 + cy * -8) + "deg) translateZ(30px)";
+    if (Math.abs(tx - cx) > 0.001 || Math.abs(ty - cy) > 0.001) { raf = requestAnimationFrame(loop); }
+    else { raf = null; }
+  }
+  function kick(){ if (!raf) raf = requestAnimationFrame(loop); }
+  hero.addEventListener("pointermove", function(e){
+    var r = hero.getBoundingClientRect();
+    tx = ((e.clientX - r.left) / r.width) * 2 - 1;
+    ty = ((e.clientY - r.top) / r.height) * 2 - 1;
+    kick();
+  });
+  hero.addEventListener("pointerleave", function(){ tx = 0; ty = 0; kick(); });
+  window.addEventListener("scroll", function(){
+    var y = window.scrollY || 0;
+    if (y < window.innerHeight && stage) {
+      stage.style.backgroundPosition = "0 " + (y * 0.25) + "px";
+    }
+  }, { passive: true });
+})();
 </script>
 </body>
 </html>
