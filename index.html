@@ -263,8 +263,9 @@
     html{scroll-behavior:auto}
   }
 
-  /* Hero 3D video effect: crossfading Ken Burns slides, blueprint grid, pointer tilt */
+  /* Hero video: drone footage with blueprint grid, pointer tilt and 3D card */
   .hero{perspective:1200px}
+  .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .hero-stage{position:absolute;inset:-4%;transform-style:preserve-3d;will-change:transform}
   .hero-slide{position:absolute;inset:0;opacity:0;animation:heroCycle 24s linear infinite}
   .hero-slide img{width:100%;height:100%;object-fit:cover;animation:heroPan 24s ease-in-out infinite}
@@ -324,14 +325,14 @@
 <div class="site-view active" id="view-projects" data-view="projects">
 <header class="hero" id="hero3d">
   <div class="hero-stage" id="heroStage" aria-hidden="true">
-    <div class="hero-slide s1"><img src="assets/photo-01.jpg" alt="" /></div>
-    <div class="hero-slide s2"><img src="assets/photo-07.jpg" alt="" /></div>
-    <div class="hero-slide s3"><img src="assets/photo-04.jpg" alt="" /></div>
+    <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/photo-01.jpg">
+      <source src="assets/hero.mp4" type="video/mp4" />
+    </video>
   </div>
   <img class="bg" src="assets/photo-01.jpg" alt="Modern custom home at dusk with warm light in the windows and landscaped front garden" style="display:none" />
   <div class="hero-grid" aria-hidden="true"></div>
   <div class="scrim"></div>
-  <span class="hero-badge3d" aria-hidden="true">Portfolio in motion &middot; move your cursor</span>
+  <span class="hero-badge3d" aria-hidden="true">Drone footage &middot; Toronto &amp; Scarborough</span>
   <figure class="hero-card3d" id="heroCard3d" aria-hidden="true">
     <img src="assets/photo-05.jpg" alt="" />
     <figcaption>Sample build &middot; stone front</figcaption>
