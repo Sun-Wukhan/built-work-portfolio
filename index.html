@@ -79,7 +79,7 @@
   .menu-btn .ic-close{display:none}
   .menu-btn[aria-expanded="true"] .ic-close{display:block}
   .menu-btn[aria-expanded="true"] .ic-burger{display:none}
-  @media (max-width:900px){
+  @media (max-width:1120px){
     .site-nav-inner{flex-direction:row;align-items:center;flex-wrap:nowrap;gap:6px}
     .brand{padding:10px 0}
     .brand-name{font-size:1.12rem}
@@ -304,6 +304,32 @@
     html{scroll-behavior:auto}
   }
 
+
+  /* Header and mobile spacing polish */
+  .site-nav-inner{flex-wrap:nowrap}
+  .brand{flex:none;min-width:0}
+  .brand .brand-name{font-family:"Playfair Display","Source Serif 4",Georgia,serif;font-size:1.32rem;font-weight:700;letter-spacing:.01em;text-transform:none;color:var(--header-ink);white-space:nowrap;margin-top:0;line-height:1.1}
+  .brand span:not(.brand-name){white-space:nowrap}
+  .nav-links{flex-wrap:nowrap}
+  .nav-link{white-space:nowrap}
+  .theme-toggle{white-space:nowrap;flex:none}
+  .hero .tag{max-width:none;width:fit-content;white-space:nowrap}
+  footer a{display:inline-block;padding:6px 0}
+  @media (max-width:1120px){
+    .brand .brand-name{font-size:1.18rem}
+    .brand span:not(.brand-name){font-size:.6rem;letter-spacing:.1em}
+  }
+  @media (max-width:640px){
+    .brand .brand-name{font-size:1.08rem}
+    .brand span:not(.brand-name){display:none}
+    .brand{padding:12px 0}
+    .hero .tag>span{display:block}.hero .tag .tag-sep{display:none}.hero .tag{white-space:normal;text-align:left;font-size:.68rem;letter-spacing:.09em;line-height:1.7;text-wrap:balance;width:auto}
+    .toolbar{gap:8px}
+    .toolbar .chip{flex:1 1 42%;min-height:44px;padding:8px 6px}
+    .card-actions .btn{font-size:.78rem;letter-spacing:.08em;padding:9px 8px;white-space:nowrap;min-height:46px}
+    .plan-card .row a,.plan-card .row button.view{flex:1;justify-content:center;white-space:nowrap;font-size:.72rem;padding:8px 6px;min-height:44px}
+  }
+
   /* Hero video: drone footage with blueprint grid, pointer tilt and 3D card */
   .hero{perspective:1200px}
   .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -398,7 +424,7 @@
     <figcaption>Sample build &middot; stone front</figcaption>
   </figure>
   <div class="wrap hero-inner">
-    <span class="tag">Custom homes &middot; Renovations &middot; Outdoor builds &mdash; Ontario</span>
+    <span class="tag"><span>Custom homes &middot; Renovations</span><span class="tag-sep"> &middot; </span><span>Outdoor builds &mdash; Ontario</span></span>
     <h1>Houses, renovations, and the <em>drawings</em> behind them.</h1>
     <p class="lede">This is our working portfolio: finished work photographed properly, and the plan that goes with it. Look through the sample builds, open a home design to see its layout and specs, or read where we stand on HCRA licensing for new houses in Ontario.</p>
     <div class="hero-cta">
