@@ -266,6 +266,10 @@
   /* Hero video: drone footage with blueprint grid, pointer tilt and 3D card */
   .hero{perspective:1200px}
   .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .hero-play{position:absolute;left:50%;top:60%;transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:10px;
+    background:rgba(13,20,32,.78);color:#fff;border:1px solid rgba(255,255,255,.65);padding:12px 20px;cursor:pointer;
+    font-family:"Libre Franklin",system-ui,sans-serif;font-size:.95rem;font-weight:600;letter-spacing:.02em}
+  .hero-play[hidden]{display:none}
   .hero-stage{position:absolute;inset:-4%;transform-style:preserve-3d;will-change:transform}
   .hero-slide{position:absolute;inset:0;opacity:0;animation:heroCycle 24s linear infinite}
   .hero-slide img{width:100%;height:100%;object-fit:cover;animation:heroPan 24s ease-in-out infinite}
@@ -325,10 +329,14 @@
 <div class="site-view active" id="view-projects" data-view="projects">
 <header class="hero" id="hero3d">
   <div class="hero-stage" id="heroStage" aria-hidden="true">
-    <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/photo-01.jpg">
+    <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="assets/photo-01.jpg">
       <source src="assets/hero.mp4" type="video/mp4" />
     </video>
   </div>
+  <button class="hero-play" id="heroPlay" type="button" aria-label="Play the aerial tour video" hidden>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>
+    Play aerial tour
+  </button>
   <img class="bg" src="assets/photo-01.jpg" alt="Modern custom home at dusk with warm light in the windows and landscaped front garden" style="display:none" />
   <div class="hero-grid" aria-hidden="true"></div>
   <div class="scrim"></div>
@@ -1003,6 +1011,28 @@ renderProjects();
 renderDesigns();
 renderPlans();
 showView(window.location.hash || "projects", false);
+
+/* Hero video: pick the right file size, guarantee playback */
+(function(){
+  var v = document.getElementById("heroVideo");
+  if (!v) return;
+  v.muted = true;
+  var small = window.matchMedia("(max-width: 760px)").matches;
+  var ect = (navigator.connection && navigator.connection.effectiveType) || "";
+  var slow = /(^|-)2g|(^|-)3g/.test(ect);
+  if (small || slow) {
+    var s = v.querySelector("source");
+    if (s) { s.src = "assets/hero-mobile.mp4"; v.load(); }
+  }
+  var btn = document.getElementById("heroPlay");
+  var started = false;
+  v.addEventListener("playing", function(){ started = true; if (btn) btn.hidden = true; });
+  function attempt(){ var p = v.play(); if (p && p.catch) p.catch(function(){}); }
+  attempt();
+  document.addEventListener("visibilitychange", function(){ if (!document.hidden && v.paused && started) attempt(); });
+  setTimeout(function(){ if (!started && v.paused && btn) btn.hidden = false; }, 3000);
+  if (btn) btn.addEventListener("click", function(){ attempt(); btn.hidden = true; });
+})();
 
 /* Hero 3D tilt and parallax */
 (function(){
