@@ -374,7 +374,41 @@
     .hero-slide,.hero-slide img,.hero-grid{animation:none}
     .hero-slide.s1{opacity:1}
   }
-</style>
+
+    /* Aria-inspired upgrade: trust bar, promise, stages, areas, faq, story band */
+    .trustbar{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface)}
+    .trustbar .wrap{display:flex;flex-wrap:wrap;gap:10px 34px;justify-content:space-between;padding-top:16px;padding-bottom:16px}
+    .trustbar span{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:9px}
+    .trustbar b{color:var(--accent);font-family:Georgia,serif;font-size:1rem;letter-spacing:0}
+    .storyband{position:relative;min-height:340px;display:flex;align-items:flex-end;overflow:hidden;background:#14110d}
+    .storyband img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.72}
+    .storyband .wrap{position:relative;padding-top:90px;padding-bottom:44px;width:100%}
+    .storyband h2{color:#f6f1e3;font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:clamp(1.9rem,4.4vw,3.1rem);line-height:1.08;max-width:640px;margin:0 0 12px}
+    .storyband h2 em{color:var(--gold);font-style:italic}
+    .storyband p{color:#ddd5c0;max-width:560px;margin:0;font-size:1.02rem;line-height:1.65}
+    .promise-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+    .promise-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px 22px;box-shadow:var(--shadow)}
+    .promise-card .ic{font-family:"Playfair Display",Georgia,serif;font-size:1.5rem;color:var(--accent);display:block;margin-bottom:10px}
+    .promise-card h3{margin:0 0 8px;font-size:1.06rem}
+    .promise-card p{margin:0;color:var(--muted);line-height:1.6;font-size:.95rem}
+    .stages{display:flex;flex-direction:column}
+    .stage{display:grid;grid-template-columns:110px 1fr;gap:8px 26px;padding:26px 0;border-top:1px solid var(--line)}
+    .stage:last-child{border-bottom:1px solid var(--line)}
+    .stage .bignum{font-family:"Playfair Display",Georgia,serif;font-size:3rem;line-height:1;color:var(--gold)}
+    .stage h3{margin:2px 0 7px;font-size:1.22rem}
+    .stage p{margin:0;color:var(--muted);line-height:1.65;max-width:720px}
+    .stage .tag{grid-column:2;font-size:.74rem;letter-spacing:.13em;text-transform:uppercase;color:var(--accent)}
+    .areas{display:flex;flex-wrap:wrap;gap:10px}
+    .areas span{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:9px 16px;font-size:.92rem;color:var(--ink)}
+    .faq-list{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+    .faq-list details{border-bottom:1px solid var(--line)}
+    .faq-list summary{cursor:pointer;list-style:none;padding:20px 4px;font-size:1.05rem;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:16px}
+    .faq-list summary::-webkit-details-marker{display:none}
+    .faq-list summary::after{content:"+";font-family:"Playfair Display",Georgia,serif;font-size:1.5rem;color:var(--accent);line-height:1}
+    .faq-list details[open ] summary::after{content:"\2212"}
+    .faq-list details p{margin:0;padding:0 4px 22px;color:var(--muted);line-height:1.7;max-width:760px}
+    @media (max-width:640px){ .stage{grid-template-columns:64px 1fr} .stage .bignum{font-size:2.1rem} .stage .tag{grid-column:2} .trustbar .wrap{gap:8px 20px} }
+  </style>
 </head>
 <body>
 
@@ -460,6 +494,72 @@
       </div>
       <div class="grid" id="projectGrid"></div>
       <div class="empty" id="emptyState">No projects match that filter yet. Try a different category or clear the search.</div>
+    </div>
+  </section>
+
+  <div class="trustbar" aria-label="What every build includes">
+    <div class="wrap">
+      <span><b>1-2-7</b> Tarion warranty, year one, two and seven</span>
+      <span><b>HCRA</b> licensed builder pathway</span>
+      <span><b>One team</b> design and build together</span>
+      <span><b>GTA</b> Toronto and the Greater Toronto Area</span>
+    </div>
+  </div>
+
+  <section class="storyband">
+    <img src="assets/photo-06.jpg" alt="Finished custom home exterior in warm evening light" loading="lazy" />
+    <div class="wrap">
+      <h2>Every home begins with the people who will <em>live in it</em>.</h2>
+      <p>A custom home is not a product off a line. It is drawn around one family, one lot and one way of living, and it is built once. That is the standard this portfolio is organised around: the plan, the build and the finished rooms, documented in the open.</p>
+    </div>
+  </section>
+
+  <section id="promise">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>Our promise to you</h2>
+          <p>Four commitments that hold on every build, written down so they can be checked.</p>
+        </div>
+      </div>
+      <div class="promise-grid">
+        <div class="promise-card"><span class="ic">I.</span><h3>One point of contact</h3><p>The team that draws your home is the team that builds it. One contact coordinates design, permits and construction, so nothing is lost between firms.</p></div>
+        <div class="promise-card"><span class="ic">II.</span><h3>A fixed quote before building</h3><p>Once the design and scope are settled, you receive a detailed quote and a construction schedule before work starts. The price you sign is the price the build is managed to.</p></div>
+        <div class="promise-card"><span class="ic">III.</span><h3>Tarion warranty on every home</h3><p>Every home is enrolled with Tarion: one year on workmanship and materials, two years on systems and water penetration, seven years on major structural defects.</p></div>
+        <div class="promise-card"><span class="ic">IV.</span><h3>Progress you can follow</h3><p>Each project in this portfolio is photographed stage by stage, from framing to finished rooms, with its plan published beside it. Your build is documented the same way.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="areas" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>Where we build</h2>
+          <p>Custom homes across Toronto and the GTA, including:</p>
+        </div>
+      </div>
+      <div class="areas">
+        <span>Scarborough</span><span>Cliffcrest</span><span>The Beaches</span><span>East York</span><span>Leaside</span><span>Forest Hill</span><span>North York</span><span>Etobicoke</span><span>Downtown Toronto</span><span>Mississauga</span><span>Oakville</span><span>Vaughan</span><span>Richmond Hill</span><span>Markham</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>Custom home questions, answered</h2>
+          <p>The questions every Toronto family asks before building, with straight answers.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details><summary>Are you licensed to build new homes in Ontario?</summary><p>Building a new home for sale or under contract requires an HCRA Builder licence, and enrolment of the home with Tarion. Our licensing status, the seven competencies and the remaining steps are published on the HCRA and Licensing page of this site and kept current as each step is completed. Nothing here is offered for sale until the licence is in place.</p></details>
+        <details><summary>What warranty comes with a new home?</summary><p>Tarion's statutory warranty: one year covering defects in work and materials, two years covering water penetration, the electrical, plumbing and heating distribution systems and exterior cladding, and seven years covering major structural defects. Deposit protection and delayed closing compensation apply before you move in.</p></details>
+        <details><summary>How long does a custom home take to build?</summary><p>Design and permits typically take four to eight months, depending on zoning and whether a Committee of Adjustment application is needed. Construction of a detached custom home typically runs ten to sixteen months. Your schedule is fixed in writing once the design and scope are settled.</p></details>
+        <details><summary>What drives the cost of a custom home?</summary><p>The lot and its conditions, the size and complexity of the design, the structure, and the level of finishes, in roughly that order. A detailed quote follows the design stage, so the number is built up from your actual plans rather than from a per-square-foot guess.</p></details>
+        <details><summary>Can you build on a lot I already own?</summary><p>Yes, that is the usual starting point. The first step is a feasibility review: what the zoning allows on your lot, setbacks, height and coverage limits, and whether any approvals are needed before design begins.</p></details>
+      </div>
     </div>
   </section>
 </div>
@@ -645,10 +745,12 @@
           <p>Every project added to this portfolio follows the same path, so each one is documented the same way.</p>
         </div>
       </div>
-      <div class="steps">
-        <div class="step"><span class="num">01 · PLAN</span><h3>Drawn before it is built</h3><p>Floor plans and layouts come first: room sizes, structure, and how the spaces connect. The agreed drawing is the one published in the plans library.</p></div>
-        <div class="step"><span class="num">02 · BUILD</span><h3>Built to the drawing</h3><p>Framing, services and finishes follow the plan. Changes made on site get marked back onto the drawing, so the published plan stays current.</p></div>
-        <div class="step"><span class="num">03 · SHOW</span><h3>Photographed finished</h3><p>Once the work is complete and cleaned, it is photographed in natural light and added here with its scope and its plan.</p></div>
+      <div class="stages">
+        <div class="stage"><span class="bignum">1</span><div><h3>Discovery and feasibility</h3><p>It starts with the lot and the life you want in the home. We review what zoning allows on your land, setbacks, height and coverage, and what is realistically possible before a single line is drawn.</p></div><span class="tag">Step one · Before design</span></div>
+        <div class="stage"><span class="bignum">2</span><div><h3>Design and permits</h3><p>Architectural design handled by the same team that will build the home, so what is planned is exactly what gets built. Zoning review, permit drawings and the permit application are managed for you, including representation at the Committee of Adjustment if your lot needs it.</p></div><span class="tag">Step two · Design</span></div>
+        <div class="stage"><span class="bignum">3</span><div><h3>Fixed quote and schedule</h3><p>With the design and scope settled, you receive a detailed fixed quote and a construction schedule: the cost, the timeline and the order of work, in writing, before construction begins.</p></div><span class="tag">Step three · Agreement</span></div>
+        <div class="stage"><span class="bignum">4</span><div><h3>Construction</h3><p>Excavation, foundation, framing, services and finishes, coordinated stage by stage with licensed, WSIB registered trades. Progress is photographed as it happens, the same documentation you see throughout this portfolio.</p></div><span class="tag">Step four · Build</span></div>
+        <div class="stage"><span class="bignum">5</span><div><h3>Completion and Tarion warranty</h3><p>Before you move in, we walk the home together at the pre-delivery inspection and close out the final details. The home is enrolled with Tarion, and the one, two and seven year warranties run from your date of possession.</p></div><span class="tag">Step five · Move in</span></div>
       </div>
       <figure class="frame-photo">
         <img src="assets/photo-02.jpg" alt="Timber framing of a two storey home under construction against a blue sky" loading="lazy" />
